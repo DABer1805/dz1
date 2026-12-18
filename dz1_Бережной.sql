@@ -38,7 +38,7 @@ left join alive al_3 on al_3.c_month = s.c_month and al_3.m_differ = 3
 left join alive al_4 on al_4.c_month = s.c_month and al_4.m_differ = 4
 left join alive al_5 on al_5.c_month = s.c_month and al_5.m_differ = 5
 left join alive al_6 on al_6.c_month = s.c_month and al_6.m_differ = 6
-order by s.c_month
+order by s.c_month;
 
 --- Задача 2а
 SET search_path TO dz1;
