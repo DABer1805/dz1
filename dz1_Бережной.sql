@@ -171,14 +171,14 @@ order by b.month, b.pos;
 
 --- Задача 4
 create index events_idx_created_at on events(created_at);
---EXPLAIN (ANALYZE, BUFFERS)
+EXPLAIN (ANALYZE, BUFFERS)
 SELECT event_type, count(*)
 FROM events
 WHERE created_at >= '2024-12-10' and created_at < '2024-12-11'
 GROUP BY event_type;
 
 create index events_idx_customer_actions ON events(customer_id, created_at DESC);
---EXPLAIN (ANALYZE, BUFFERS)
+EXPLAIN (ANALYZE, BUFFERS)
 SELECT event_id, event_type, product_id, created_at
 FROM events
 WHERE customer_id = 777
@@ -186,7 +186,7 @@ ORDER BY created_at DESC
 LIMIT 20;
 
 create index customers_idx_lower_email ON customers(lower(email));
---EXPLAIN (ANALYZE, BUFFERS)
+EXPLAIN (ANALYZE, BUFFERS)
 SELECT *
 FROM customers
 WHERE lower(email) = 'user4242@example.com';
